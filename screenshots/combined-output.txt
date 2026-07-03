@@ -1,0 +1,12 @@
+$ java -cp out ramadhan.banking.Main
+╔══════════════════════════════════════════════════════╗
+║       COMMUNITY BANK — ACCOUNT SUMMARY (RAMADHAN)    ║
+╚══════════════════════════════════════════════════════╝
+Client : Ramadhan Kato
+Accounts held : 2
+------------------------------------------------------
+1) [SAVINGS] SV-8801 | balance=UGX 436800.00 | interestRate=4.0%
+2) [CURRENT] CV-4402 | balance=UGX -20000.00 | overdraftCap=UGX 40000.00
+------------------------------------------------------
+Combined net worth : UGX 416,800.00
+Report generated successfully.

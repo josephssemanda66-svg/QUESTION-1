@@ -1,0 +1,65 @@
+@startuml class-diagram
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+package "ramadhan.banking.contracts" {
+  interface Statement <<interface>> {
+    + generateStatement(): String
+  }
+}
+
+package "ramadhan.banking.accounts" {
+  abstract class Account <<abstract>> {
+    # accountNo: String
+    # balance: double
+    + Account(accountNo: String, opening: double)
+    + deposit(amount: double): void
+    + {abstract} withdraw(amount: double): boolean
+    + getBalance(): double
+    + generateStatement(): String
+  }
+
+  class SavingsAccount {
+    - rate: double
+    + SavingsAccount(accountNo, opening, rate)
+    + withdraw(amount: double): boolean
+    + addInterest(): void
+  }
+
+  class CurrentAccount {
+    - overdraft: double
+    + CurrentAccount(accountNo, opening, overdraft)
+    + withdraw(amount: double): boolean
+  }
+}
+
+package "ramadhan.banking.model" {
+  class Customer {
+    - name: String
+    - accounts: List<Account>
+    + addAccount(a: Account): void
+    + totalWorth(): double
+  }
+}
+
+Statement <|.. Account : «realise»
+Account <|-- SavingsAccount
+Account <|-- CurrentAccount
+Customer o-- "0..*" Account : accounts
+
+note right of SavingsAccount
+  withdraw refuses if balance would fall below zero
+  addInterest() adds rate% of current balance
+end note
+
+note right of CurrentAccount
+  withdraw permitted until balance reaches -overdraft
+end note
+
+note bottom of Customer
+  Multiplicity 1 — 0..*
+  One customer may hold zero or many accounts
+end note
+
+@enduml
